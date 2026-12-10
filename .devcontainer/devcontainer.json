@@ -1,0 +1,8 @@
+{
+  "name": "oss-library",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "sample",
+  "workspaceFolder": "/app",
+  "forwardPorts": [8080],
+  "shutdownAction": "stopCompose"
+}

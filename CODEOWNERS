@@ -1,0 +1,8 @@
+# Platform maintainers review workflow, publish, and credential files.
+/.github/workflows/ @botstarter/maintainers
+/.github/workflows/** @botstarter/maintainers
+/.github/dependabot.yml @botstarter/maintainers
+/publish.toml @botstarter/maintainers
+/.pypirc @botstarter/maintainers
+**/.pypirc @botstarter/maintainers
+**/credentials.* @botstarter/maintainers

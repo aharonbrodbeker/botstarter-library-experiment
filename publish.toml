@@ -1,0 +1,3 @@
+# Publish and credential configuration belongs in this file.
+# Do not store tokens, passwords, or keys here.
+# Publishing the package waits for a later approval. CODEOWNERS covers this path.

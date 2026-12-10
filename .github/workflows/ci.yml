@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests on the pull request head
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -t .
+
+  tests-fail-on-base:
+    name: tests-fail-on-base
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch the base branch
+        run: git fetch origin ${{ github.base_ref }}
+      - name: Run new tests against the previous code
+        run: node scripts/tests-fail-on-base.mjs --base origin/${{ github.base_ref }}
